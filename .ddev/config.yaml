@@ -1,0 +1,7 @@
+# DDEV: server statico locale. Nessun PHP/DB necessario, nginx serve i file della root.
+name: sentiero-shinobi
+type: php
+docroot: ""
+php_version: "8.3"
+webserver_type: nginx-fpm
+omit_containers: [db]

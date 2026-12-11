@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentiero dello Shinobi — Auto-battler a ondate</title>
+  <meta name="description" content="Auto-battler idle a ondate a tema ninja, pixel art, 100% lato client.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo"><span data-icon="shuriken" data-size="24"></span><span data-i18n="meta.title">Sentiero dello Shinobi</span></h1>
+    <ul class="resources">
+      <li data-i18n-title="res.coins"><span data-icon="coin"></span><span id="res-coins">0</span></li>
+      <li data-i18n-title="res.iron"><span data-icon="iron"></span><span id="res-iron">0</span></li>
+      <li data-i18n-title="res.scroll"><span data-icon="scroll"></span><span id="res-scroll">0</span></li>
+      <li data-i18n-title="res.seal"><span data-icon="seal"></span><span id="res-seal">0</span></li>
+      <li data-i18n-title="res.wave"><span data-icon="shuriken"></span><span id="res-wave">1</span></li>
+    </ul>
+    <div class="lang-switch" id="lang-switch"></div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="game" width="256" height="144" aria-label="Campo di battaglia"></canvas>
+      </div>
+      <div class="card player-status">
+        <div class="bar-line">
+          <span class="bar-label"><span data-icon="heart"></span><span data-i18n="status.hp">HP</span></span>
+          <div class="bar hp"><div id="hp-fill" class="bar-fill"></div></div>
+          <span id="hp-text" class="bar-text">0 / 0</span>
+        </div>
+        <div class="bar-line">
+          <span class="bar-label"><span data-icon="chakra"></span><span data-i18n="status.chakra">Chakra</span></span>
+          <div class="bar ck"><div id="ck-fill" class="bar-fill"></div></div>
+          <span id="ck-text" class="bar-text">0 / 0</span>
+        </div>
+        <span id="shield-text" class="small shield"></span>
+      </div>
+      <div class="card log-card">
+        <h3><span data-icon="scroll"></span><span data-i18n="log.title">Diario</span></h3>
+        <ul id="log" class="log"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <nav class="tabs">
+        <button class="tab-btn" data-tab="battle"><span data-icon="kunai"></span><span data-i18n="tab.battle">Combattimento</span></button>
+        <button class="tab-btn" data-tab="camp"><span data-icon="tent"></span><span data-i18n="tab.camp">Accampamento</span></button>
+        <button class="tab-btn" data-tab="seal"><span data-icon="seal"></span><span data-i18n="tab.seal">Sigillo</span></button>
+        <button class="tab-btn" data-tab="options"><span data-icon="gear"></span><span data-i18n="tab.options">Opzioni</span></button>
+      </nav>
+      <div id="tab-content" class="tab-content"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

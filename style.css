@@ -1,0 +1,237 @@
+/* =============================================================
+   Sentiero dello Shinobi — UI retro: bordi netti, ombre piene, nessun blur
+   ============================================================= */
+:root {
+  --ink: #1b1f1a;
+  --forest0: #22301f;
+  --forest1: #2f4a2c;
+  --moss: #4f6f3a;
+  --leaf: #86a052;
+  --leaf-light: #bfcf86;
+  --wood0: #3e2a1c;
+  --wood1: #6b4528;
+  --wood2: #a26d3f;
+  --slate0: #2e343c;
+  --slate1: #4d5763;
+  --slate2: #7f8b94;
+  --parch: #e9dcb4;
+  --parch-dark: #c4ae7c;
+  --gold: #d9a62e;
+  --cobalt: #2d5aa0;
+  --cobalt-light: #6f95cf;
+  --verm: #c4412b;
+  --verm-dark: #7e2619;
+  /* monospace "spessi" e nitidi prima di Courier New, che è troppo sottile */
+  --font: "Lucida Console", Consolas, "DejaVu Sans Mono", Menlo, "Cascadia Mono", ui-monospace, monospace;
+  --muted: #5b4a36;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--forest0);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+h1, h3, h4 { margin: 0 0 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 16px; }
+h4 { font-size: 14px; color: var(--wood1); }
+p { margin: 6px 0; }
+.small { font-size: 13px; }
+.muted { color: var(--muted); }
+
+/* ---------- Icone pixel (8x8 scalate x2 / x3) ---------- */
+.icon { image-rendering: pixelated; image-rendering: crisp-edges; vertical-align: middle; flex-shrink: 0; margin-right: 6px; }
+.chip .icon, .stat .icon, .cost .icon, .btn .icon { margin-right: 4px; }
+.hidden { display: none !important; }
+
+/* ---------- Barra superiore ---------- */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 16px;
+  background: var(--wood1);
+  border-bottom: 4px solid var(--ink);
+  box-shadow: 0 4px 0 var(--wood0);
+}
+.logo { color: var(--parch); font-size: 20px; margin: 0; text-shadow: 2px 2px 0 var(--ink); }
+.lang-switch { display: flex; gap: 4px; }
+.resources { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.resources li {
+  display: flex; align-items: center; gap: 0;
+  background: var(--parch); border: 2px solid var(--ink); padding: 3px 8px; font-weight: bold; font-size: 15px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 540px);
+  gap: 16px;
+  padding: 16px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+.stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.canvas-wrap {
+  width: 100%;
+  display: flex; justify-content: center;
+}
+#game {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--wood0);
+  background: var(--ink);
+}
+
+/* ---------- Pannelli pergamena ---------- */
+.card {
+  background: var(--parch);
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--parch-dark), 3px 3px 0 var(--ink);
+  padding: 10px 12px;
+}
+.panel { display: flex; flex-direction: column; min-width: 0; }
+.tab-content { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-btn {
+  flex: 1;
+  font: bold 14px var(--font); text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 6px;
+  background: var(--wood1); color: var(--parch);
+  border: 2px solid var(--ink); cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.tab-btn.active { background: var(--parch); color: var(--ink); box-shadow: inset 0 -3px 0 var(--wood2), 2px 2px 0 var(--ink); }
+
+/* ---------- Pulsanti ---------- */
+.btn {
+  font: bold 14px var(--font);
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 10px;
+  background: var(--wood2); color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: var(--parch-dark); }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+.btn:disabled { background: var(--slate2); color: var(--slate0); cursor: not-allowed; box-shadow: 2px 2px 0 var(--slate1); }
+.btn.selected { background: var(--moss); color: var(--parch); }
+.btn.small { padding: 4px 8px; font-size: 13px; }
+.btn.tiny { padding: 1px 6px; font-size: 12px; margin-top: 4px; }
+.btn.big { padding: 10px 16px; font-size: 15px; width: 100%; }
+.btn.seal { background: var(--verm); color: var(--parch); }
+.btn.seal:hover:not(:disabled) { background: var(--verm-dark); }
+.btn.danger { background: var(--verm-dark); color: var(--parch); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.seg { display: flex; gap: 4px; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.card-head h3 { margin: 0; }
+
+/* ---------- Stato giocatore ---------- */
+.player-status { display: grid; gap: 6px; }
+.bar-line { display: grid; grid-template-columns: 96px 1fr 120px; align-items: center; gap: 8px; }
+.bar-label { font-weight: bold; text-transform: uppercase; font-size: 13px; display: flex; align-items: center; }
+.bar { height: 12px; border: 2px solid var(--ink); background: var(--verm-dark); }
+.bar.ck { background: var(--cobalt); }
+.bar-fill { height: 100%; width: 0; background: var(--verm); }
+.bar.ck .bar-fill { background: var(--cobalt-light); }
+.bar-text { font-size: 13px; text-align: right; font-weight: bold; }
+.shield { color: var(--wood1); font-weight: bold; min-height: 1em; }
+
+.log { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.log li { padding: 2px 0; border-bottom: 1px dashed var(--parch-dark); }
+.log li:first-child { font-weight: bold; }
+.log-good { color: var(--forest1); }
+.log-bad { color: var(--verm-dark); }
+.log-boss { color: var(--verm); }
+.log-seal { color: var(--cobalt); }
+
+/* ---------- Elementi ---------- */
+.elem-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.elem-btn { display: flex; align-items: center; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; padding: 1px 6px; font-size: 12px; font-weight: bold;
+  border: 2px solid var(--ink); background: var(--parch-dark); vertical-align: middle;
+}
+.chip.equipped { background: var(--moss); color: var(--parch); }
+.hint { font-size: 13px; color: var(--wood0); }
+.cost { display: flex; gap: 10px; flex-wrap: wrap; font-weight: bold; }
+.cost span { display: inline-flex; align-items: center; }
+
+/* ---------- Liste e righe ---------- */
+.list { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 6px 8px; border: 2px solid var(--parch-dark); background: #efe5c4;
+}
+.row.locked { opacity: 0.6; }
+.row-main { min-width: 0; }
+.row-title { font-weight: bold; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.lvl { font-size: 12px; color: var(--wood1); font-weight: bold; }
+.btn.buy { min-width: 190px; }
+
+.slot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slot { border: 2px dashed var(--wood1); padding: 8px; min-height: 64px; }
+.slot.locked { border-color: var(--slate2); background: #ddd2ad; }
+.slot-label { font-size: 12px; text-transform: uppercase; color: var(--wood1); font-weight: bold; }
+.slot-name { font-weight: bold; display: flex; align-items: center; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin-top: 8px; }
+.stat { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--parch-dark); font-size: 13px; padding: 2px 0; }
+.stat span { display: inline-flex; align-items: center; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.toggle input { accent-color: var(--moss); }
+
+/* ---------- Fucina ---------- */
+.forge { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 560px) { .forge, .tree { grid-template-columns: 1fr !important; } }
+.forge-col { display: flex; flex-direction: column; gap: 6px; }
+.item { border: 2px solid var(--parch-dark); background: #efe5c4; padding: 6px; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.item.is-equipped { border-color: var(--moss); }
+
+/* ---------- Albero ---------- */
+.tree { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tree-col { display: flex; flex-direction: column; gap: 14px; }
+.node {
+  position: relative;
+  border: 2px solid var(--ink); background: #efe5c4; padding: 6px;
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+}
+.node + .node::before {
+  content: ""; position: absolute; top: -16px; left: 50%; width: 4px; height: 14px;
+  background: var(--wood1); transform: translateX(-2px);
+}
+.node.locked { opacity: 0.55; border-style: dashed; }
+.node.owned { box-shadow: inset 0 0 0 2px var(--leaf); }
+.node.maxed { background: var(--leaf-light); }
+.branch-body h4 { color: var(--verm-dark); }
+.branch-chakra h4 { color: var(--cobalt); }
+.branch-camp h4 { color: var(--wood1); }
+.seal-card { border-color: var(--verm-dark); }
+
+/* ---------- Opzioni ---------- */
+.save-area {
+  width: 100%; font: 12px var(--font);
+  background: #f4ecd2; border: 2px solid var(--ink); padding: 6px; resize: vertical;
+}
+.danger-zone { box-shadow: inset 0 0 0 2px var(--verm), 3px 3px 0 var(--ink); }
+
+/* ---------- Modale ---------- */
+.modal {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(27, 31, 26, 0.75); z-index: 10; padding: 16px;
+}
+.modal-box { max-width: 420px; width: 100%; }
+.offline-list { margin: 6px 0; padding-left: 0; list-style: none; font-weight: bold; }
+.offline-list li { display: flex; align-items: center; padding: 2px 0; }
