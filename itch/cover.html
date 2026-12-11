@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shinobi Path — cover 630x500</title>
+  <style>
+    html, body { margin: 0; background: #1b1f1a; }
+    canvas { display: block; image-rendering: pixelated; }
+    .tools { padding: 12px; font: 14px monospace; color: #e9dcb4; }
+    a { color: #d9a62e; }
+  </style>
+</head>
+<body>
+  <!-- Generatore della cover itch.io: scena nativa 126x100, scalata x5 = 630x500 -->
+  <canvas id="cover" width="630" height="500"></canvas>
+  <div class="tools"><a id="dl" download="cover.png" href="#">Download cover.png</a></div>
+
+  <script type="module">
+    import { PALETTE as P } from '../src/data/gameData.js';
+    import { getSprite, CHAR_COLORS } from '../src/render/sprites.js';
+    import { drawText } from '../src/render/pixelFont.js';
+    import { ICONS } from '../src/render/icons.js';
+
+    const W = 126, H = 100, SCALE = 5, GY = 84;
+    const scene = document.createElement('canvas');
+    scene.width = W; scene.height = H;
+    const ctx = scene.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+
+    // cielo a bande con retino
+    px(0, 0, W, 48, P.skyLight);
+    px(0, 48, W, H - 48, P.skyMid);
+    for (let x = 0; x < W; x += 2) { px(x, 46, 1, 1, P.skyMid); px(x + 1, 47, 1, 1, P.skyMid); px(x + 1, 48, 1, 1, P.skyLight); }
+
+    // linea di alberi lontani
+    for (let x = 0; x < W; x++) {
+      const h = 14 + Math.round(4 * Math.sin(x * 0.17) + 3 * Math.sin(x * 0.41 + 2));
+      px(x, GY - 6 - h, 1, h + 6, P.forest1);
+    }
+    for (const cx of [14, 38, 57, 79, 101, 119]) {
+      for (let k = 0; k < 12; k++) px(cx - (k >> 1), GY - 30 + k, k + 1, 1, P.forest1);
+    }
+
+    // alberi in primo piano che incorniciano i lati
+    function tree(x, top) {
+      px(x, top, 6, GY - top, P.wood1);
+      px(x + 4, top, 2, GY - top, P.wood0);
+      px(x + 1, top + 8, 1, 24, P.wood2);
+    }
+    function canopy(cx, cy, r, fill, edge) {
+      for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+        if (x * x + y * y <= r * r) px(cx + x, cy + y, 1, 1, fill);
+      }
+      for (let x = -r; x <= r; x += 2) {
+        const yy = -Math.round(Math.sqrt(Math.max(0, r * r - x * x)));
+        px(cx + x, cy + yy + 1, 1, 1, edge);
+      }
+    }
+    tree(2, 14); tree(116, 10);
+    canopy(4, 4, 13, P.moss, P.leaf); canopy(-4, 16, 8, P.forest1, P.moss);
+    canopy(120, 2, 13, P.moss, P.leaf); canopy(128, 16, 9, P.forest1, P.moss);
+
+    // terreno e sentiero
+    px(0, GY - 2, W, H - GY + 2, P.moss);
+    px(0, GY - 2, W, 1, P.leaf);
+    px(0, GY + 2, W, 5, P.wood1);
+    px(0, GY + 2, W, 1, P.wood2);
+    for (const [x, y] of [[9, 4], [27, 5], [44, 3], [70, 5], [93, 4], [112, 3]]) px(x, GY + y, 2, 1, P.wood0);
+    for (const x of [6, 19, 33, 52, 66, 88, 104, 121]) { px(x, GY - 4, 1, 2, P.leaf); px(x + 2, GY - 3, 1, 1, P.leaf); }
+
+    // ombre
+    for (const [x, w] of [[10, 12], [26, 12], [62, 12], [88, 20]]) px(x, GY, w, 1, P.ink);
+
+    // personaggi
+    const draw = (img, x, y) => ctx.drawImage(img, x, y);
+    draw(getSprite('companion', 'idle0'), 8, GY - 16);
+    draw(getSprite('player', 'attack'), 26, GY - 16);
+    draw(getSprite('wolf', 'attack', { element: 'wind' }), 60, GY - 16);
+    draw(getSprite('crow', 'idle1', { element: 'lightning' }), 66, GY - 52);
+    draw(getSprite('boss', 'idle0', { element: 'earth', tint: 'forest' }), 86, GY - 24);
+
+    // sfera ardente in volo
+    px(44, 72, 4, 2, P.vermDark);
+    px(47, 70, 5, 5, P.verm);
+    px(48, 71, 3, 3, P.gold);
+
+    // barre HP nemici
+    function bar(x, y, w, ratio) {
+      px(x - 1, y - 1, w + 2, 4, P.ink);
+      px(x, y, w, 2, P.vermDark);
+      px(x, y, Math.floor(w * ratio), 2, P.verm);
+    }
+    bar(61, GY - 21, 14, 0.25);
+    bar(87, GY - 29, 22, 0.8);
+
+    drawText(ctx, '128!', 68, GY - 30, P.verm, { align: 'center' });
+
+    // titolo
+    drawText(ctx, 'SHINOBI', W / 2, 7, P.parch, { scale: 2, align: 'center' });
+    drawText(ctx, 'PATH', W / 2, 20, P.gold, { scale: 2, align: 'center' });
+
+    // banda inferiore con i 5 elementi
+    px(0, 91, W, 9, P.ink);
+    px(0, 91, W, 1, P.wood1);
+    const elements = ['fire', 'wind', 'lightning', 'earth', 'water'];
+    const startX = Math.floor((W - (elements.length * 8 + (elements.length - 1) * 8)) / 2);
+    elements.forEach((id, i) => {
+      ICONS[id].forEach((row, y) => {
+        for (let x = 0; x < 8; x++) {
+          const ch = row[x];
+          if (ch && ch !== '.') px(startX + i * 16 + x, 92 + y, 1, 1, CHAR_COLORS[ch]);
+        }
+      });
+    });
+
+    // scala x5 (intera) sul canvas finale
+    const out = document.getElementById('cover');
+    const octx = out.getContext('2d');
+    octx.imageSmoothingEnabled = false;
+    octx.drawImage(scene, 0, 0, W * SCALE, H * SCALE);
+    document.getElementById('dl').href = out.toDataURL('image/png');
+  </script>
+</body>
+</html>

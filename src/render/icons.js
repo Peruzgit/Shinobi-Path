@@ -5,7 +5,7 @@
 // =============================================================
 import { CHAR_COLORS } from './sprites.js';
 
-const ICONS = {
+export const ICONS = {
   coin: [
     '..kkkk..',
     '.kyyyyk.',

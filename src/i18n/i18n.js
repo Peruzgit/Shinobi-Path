@@ -8,8 +8,8 @@ export const LANGS = { it: 'Italiano', en: 'English' };
 
 const DICT = {
   it: {
-    'meta.title': 'Sentiero dello Shinobi',
-    'meta.docTitle': 'Sentiero dello Shinobi — Auto-battler a ondate',
+    'meta.title': 'Shinobi Path',
+    'meta.docTitle': 'Shinobi Path — Auto-battler a ondate',
 
     'res.coins': 'Monete', 'res.iron': 'Ferro', 'res.scroll': 'Pergamene', 'res.seal': 'Punti Sigillo', 'res.wave': 'Ondata',
     'res.waveDetail': '{n} (max {max} / record {best})',
@@ -115,8 +115,8 @@ const DICT = {
   },
 
   en: {
-    'meta.title': 'Path of the Shinobi',
-    'meta.docTitle': 'Path of the Shinobi — Wave auto-battler',
+    'meta.title': 'Shinobi Path',
+    'meta.docTitle': 'Shinobi Path — Wave auto-battler',
 
     'res.coins': 'Coins', 'res.iron': 'Iron', 'res.scroll': 'Scrolls', 'res.seal': 'Seal Points', 'res.wave': 'Wave',
     'res.waveDetail': '{n} (max {max} / best {best})',

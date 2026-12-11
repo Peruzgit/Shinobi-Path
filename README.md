@@ -1,4 +1,4 @@
-# Sentiero dello Shinobi
+# Shinobi Path
 
 Auto-battler / idle tattico a ondate a tema ninja, in pixel art. HTML5 + CSS3 + JavaScript con ES Modules nativi: niente build, niente dipendenze, niente `package.json`.
 
